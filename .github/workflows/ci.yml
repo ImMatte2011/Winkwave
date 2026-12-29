@@ -1,37 +1,33 @@
 name: CI
-
 on:
   push:
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
-
 jobs:
-  test-pc:
+  pc:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: pc } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked --python 3.11
+      - run: uv run pytest
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-      - name: Install dependencies
-        working-directory: pc
-        run: uv sync
-      - name: Run tests
-        working-directory: pc
-        run: uv run pytest
-  
-  test-web:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test web/tests/*.test.mjs
+  android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 9.3.1 }
+      - run: gradle -p android testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v4
         with:
-          node-version: 20
-      - name: Run JS tests
-        working-directory: web
-        run: npm test || echo "Nessun test JS definito ancora"
+          name: winkwave-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk

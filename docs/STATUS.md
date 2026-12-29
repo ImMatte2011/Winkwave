@@ -1,21 +1,12 @@
-# Winkwave Status
+# Stato
 
-## Stato generale
-Inizio dello sviluppo secondo `docs/SPEC.md`.
+## Fatto
+- M0: server, test, CI, app Android vuota, Tone.js, documenti.
+- M1a: `pc/winkwave/gaze.py`.
 
-## Milestone corrente: M0 · Scheletro
-- [ ] Creazione struttura file (docs/SPEC.md, docs/STATUS.md, docs/PROTOCOL.md, docs/TEST_MANUALI.md, README.md)
-- [ ] Configurazione PC (Python, pyproject.toml, uv.lock, server.py, __main__.py)
-- [ ] Configurazione Web (index.html, stile base, vendor/Tone.js)
-- [ ] Configurazione Android (struttura base gradle, MainActivity.kt)
-- [ ] CI (.github/workflows/ci.yml)
+## Non verificato
+- Tracker con webcam, su Windows.
+- Build Android (la verifica la CI).
 
-## Compiti per M0
-1. `docs/SPEC.md`: Copiato da winkwave-prompt-agent.md
-2. `docs/PROTOCOL.md`: Protocollo WebSocket e MIDI
-3. `docs/STATUS.md`: Questo file
-4. `README.md`: Istruzioni di installazione e avvio
-5. `pc/pyproject.toml` e server base
-6. `web/` index.html e Tone.js stub/vendor
-7. `android/` struttura di base
-8. `ci.yml` GitHub Actions
+## Non fatto
+- M1b, M2 e successive.

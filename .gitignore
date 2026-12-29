@@ -1,2 +1,8 @@
-# File from AI-DEV-HUB project
 opencode.json
+*.pkl
+.venv/
+__pycache__/
+build/
+.gradle/
+local.properties
+captures/
