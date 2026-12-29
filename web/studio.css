@@ -1,0 +1,9 @@
+:root { color-scheme: dark; --bg: #0d0f1a; --card: #1a1e33; --accent: #6ee7ff; --hot: #b388ff; }
+body { margin: 0 auto; max-width: 640px; padding: 16px; background: var(--bg); color: #eef; font-family: system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+h1 { margin: 0 auto 0 0; font-size: 22px; background: linear-gradient(90deg, var(--accent), var(--hot)); background-clip: text; color: transparent; }
+button, select { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid #333a5c; background: var(--card); color: inherit; }
+#pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; touch-action: none; }
+.pad { aspect-ratio: 1; font-size: 18px; border-radius: 16px; user-select: none; }
+.pad.on { background: linear-gradient(135deg, var(--accent), var(--hot)); color: #05060c; transform: scale(.96); }
+.help { opacity: .7; font-size: 14px; }

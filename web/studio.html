@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winkwave Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header>
+    <h1>Winkwave</h1>
+    <button id="start">Avvia</button>
+    <button id="mode">Modalità: Facile</button>
+    <label>Strumento <select id="instrument"></select></label>
+  </header>
+  <p id="status" role="status">Premi Avvia per sentire i suoni.</p>
+  <main id="pads"></main>
+  <ul id="players"></ul>
+  <p class="help">Tastiera: 1-4, Q-R, A-F, Z-V. Controller: premi un tasto per collegarlo; L1 cambia strumento, R1 tenuto alza di un'ottava.</p>
+  <script src="vendor/Tone.js"></script>
+  <script type="module" src="js/studio/app.js"></script>
+</body>
+</html>
