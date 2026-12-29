@@ -9,10 +9,12 @@ Provi qualcosa segnato come non provato? Apri una [issue](https://github.com/ImM
 | Sguardo "solo occhi" (`--eyes`) | circa 25%: sconsigliato |
 
 ## Scritto ma non provato su hardware
-- Battito lungo
-- Apprendimento dalle conferme
+- Studio (`web/studio.html`): solo test automatici e browser simulato
+- Controller PS5, anche più insieme
+- Macropad e tastiera
+- Touch su telefono
+- Battito lungo, apprendimento dalle conferme
 - App Android (vuota)
-- Router e adattatore tastiera/macropad (solo test automatici)
 
 ## Non ancora scritto
-Tutti gli altri input di `VISION.md`.
+Tutto il resto di `VISION.md`.
