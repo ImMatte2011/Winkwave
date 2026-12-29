@@ -15,6 +15,16 @@ from eyetrax.utils.video import open_camera
 MODEL = Path("gaze_model.pkl")
 # Con 50 (default) una chiusura oltre ~1,4 s a 30 fps non risulta più "occhi chiusi".
 EAR_HISTORY = 150
+Estimator = GazeEstimator
+CORRECTION = "gaze_correction.json"
+
+
+def use_eyes():
+    """Modello e correzione separati, per poter confrontare le due modalità."""
+    global Estimator, MODEL, CORRECTION
+    from .eyes import EyesOnlyEstimator
+
+    Estimator, MODEL, CORRECTION = EyesOnlyEstimator, Path("gaze_model_eyes.pkl"), "gaze_correction_eyes.json"
 
 
 def normalize(x, y, width, height):
@@ -36,18 +46,22 @@ def calibrate(estimator, camera):
     if not trained:
         sys.exit("Calibrazione annullata.")
     estimator.save_model(MODEL)
+    Path(CORRECTION).unlink(missing_ok=True)  # vale solo per il vecchio modello
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--camera", type=int, default=0)
     parser.add_argument("--calibrate", action="store_true")
+    parser.add_argument("--eyes", action="store_true")
     args = parser.parse_args()
 
     if sys.platform == "win32":  # pixel reali anche con scala di Windows al 125/150%
         ctypes.windll.shcore.SetProcessDpiAwareness(2)
 
-    estimator = GazeEstimator(ear_history_len=EAR_HISTORY)
+    if args.eyes:
+        use_eyes()
+    estimator = Estimator(ear_history_len=EAR_HISTORY)
     if args.calibrate or not MODEL.exists():
         calibrate(estimator, args.camera)
     else:
@@ -85,3 +99,33 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def track(camera, emit, stop):
+    """Legge la webcam e chiama emit((x, y) o None, viso, occhi_chiusi)."""
+    estimator = Estimator(ear_history_len=EAR_HISTORY)
+    estimator.load_model(MODEL)
+    width, height = get_screen_size()
+    smoother = KalmanEMASmoother()
+    cap = open_camera(camera)
+    try:
+        while not stop.is_set():
+            ok, frame = cap.read()
+            if not ok:
+                stop.wait(0.05)
+                continue
+            features, blink = estimator.extract_features(frame)
+            point = None
+            if features is not None and not blink:
+                px, py = estimator.predict(np.array([features]))[0]
+                point = normalize(*smoother.step(int(px), int(py)), width, height)
+            emit(point, features is not None, bool(blink))
+    finally:
+        cap.release()
+
+
+def ensure_model(camera, force=False):
+    if sys.platform == "win32":
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    if force or not MODEL.exists():
+        calibrate(Estimator(ear_history_len=EAR_HISTORY), camera)

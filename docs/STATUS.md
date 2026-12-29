@@ -1,12 +1,10 @@
 # Stato
 
 ## Fatto
-- M0: server, test, CI, app Android vuota, Tone.js, documenti.
-- M1a: `pc/winkwave/gaze.py`.
+- M0, M1a, M1b, correzione che impara dalle conferme.
 
 ## Non verificato
-- Tracker con webcam, su Windows.
-- Build Android (la verifica la CI).
+- M1b con webcam e browser reali.
 
 ## Non fatto
-- M1b, M2 e successive.
+- M2 e successive.

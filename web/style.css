@@ -1,12 +1,8 @@
-body {
-    font-family: system-ui, sans-serif;
-    text-align: center;
-    margin-top: 50px;
-    background: #111;
-    color: #eee;
-}
-button {
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-}
+body { margin: 0; background: #111; color: #eee; font-family: system-ui, sans-serif; }
+main { position: fixed; inset: 0; display: grid; grid-template: repeat(2, 1fr) / repeat(3, 1fr); }
+.box { border: 2px solid #333; display: grid; place-items: center; font-size: 64px; }
+.look { background: #1d3557; }
+.target { background: #b8860b; }
+#dot { position: fixed; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: #3f8; }
+nav { position: fixed; top: 8px; left: 8px; right: 8px; display: flex; gap: 8px; align-items: center; }
+button { padding: 8px 14px; font-size: 16px; }

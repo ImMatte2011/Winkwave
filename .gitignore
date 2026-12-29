@@ -6,3 +6,5 @@ build/
 .gradle/
 local.properties
 captures/
+gaze_correction.json
+gaze_correction*.json

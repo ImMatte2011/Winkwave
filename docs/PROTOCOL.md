@@ -22,3 +22,12 @@
 
 **Android:** il telefono è una periferica. Con `MidiManager` trova la porta USB peripheral; `openInputPort` per inviare al PC, `openOutputPort` per ricevere. Gestisci scollegamento e ricollegamento. L'utente deve scegliere "MIDI" nella notifica USB: l'app lo spiega a schermo se non trova la porta.
 
+
+**Pagina -> server**
+
+```json
+{"t":"fix","x":0.5,"y":0.25}
+{"t":"reset"}
+```
+
+`fix`: l'utente confermava guardando quel punto. `reset`: azzera la correzione.
